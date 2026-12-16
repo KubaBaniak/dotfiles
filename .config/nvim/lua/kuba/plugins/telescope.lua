@@ -61,6 +61,7 @@ return {
         },
       },
       pickers = {
+        lsp_definitions = { file_ignore_patterns = {} },
         find_files = { hidden = true },
         buffers = {
           sort_lastused = true,

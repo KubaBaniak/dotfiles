@@ -12,12 +12,6 @@ return {
       typescriptreact = { "eslint_d" },
     }
 
-    -- Don't spam errors in projects that have no eslint config at all.
-    local eslint = lint.linters.eslint_d
-    if eslint then
-      eslint.args = vim.list_extend({ "--no-warn-ignored" }, eslint.args or {})
-    end
-
     local function try_lint()
       -- The `eslint` LSP already reports diagnostics. If it's attached to this
       -- buffer, skip nvim-lint to avoid duplicate diagnostics.

@@ -74,7 +74,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     --   K   -> hover                 grn -> rename
     --   gra -> code action           grr -> references
     --   gri -> implementation        gO  -> document symbols
-    --   gD  -> declaration           <C-s> (insert) -> signature help
+    --   <C-s> (insert) -> signature help
+    -- gD is Vim's built-in declaration search, not an LSP mapping.
 
     -- Telescope-powered navigation
     map("n", "gd", "<cmd>Telescope lsp_definitions<CR>", "Go to definition")

@@ -67,6 +67,30 @@ o.splitkeep = "screen"
 -----------------------------------------------------------------------------
 -- Editing
 -----------------------------------------------------------------------------
+-- WSLg's socket can live outside XDG_RUNTIME_DIR (especially inside tmux).
+-- Override only clipboard subprocesses, leaving other applications' runtime dir alone.
+local wslg_socket = "/mnt/wslg/runtime-dir/wayland-0"
+if
+  vim.fn.has("wsl") == 1
+  and (vim.uv or vim.loop).fs_stat(wslg_socket)
+  and vim.fn.executable("wl-copy") == 1
+  and vim.fn.executable("wl-paste") == 1
+then
+  local wayland = "WAYLAND_DISPLAY=" .. wslg_socket
+  vim.g.clipboard = {
+    name = "WSLg",
+    copy = {
+      ["+"] = { "env", wayland, "wl-copy", "--type", "text/plain" },
+      ["*"] = { "env", wayland, "wl-copy", "--primary", "--type", "text/plain" },
+    },
+    paste = {
+      ["+"] = { "env", wayland, "wl-paste", "--no-newline" },
+      ["*"] = { "env", wayland, "wl-paste", "--no-newline", "--primary" },
+    },
+    cache_enabled = 1,
+  }
+end
+
 o.clipboard = "unnamedplus"
 o.virtualedit = "block" -- sane visual-block selection past EOL
 o.updatetime = 200

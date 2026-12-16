@@ -11,6 +11,10 @@ return {
     start_in_insert_mode = false,
     fold_reasoning = true,
     show_reasoning = true,
+    input = {
+      layout = "split",
+      height = 8,
+    },
     window = {
       layout = "vertical",
       position = "right",

@@ -12,7 +12,8 @@ return {
   cmd = "CodeDiff",
   keys = {
     { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Diff working tree (explorer)" },
-    { "<leader>gh", "<cmd>CodeDiff history HEAD~50 %<cr>", desc = "File history (current file)" },
+    { "<leader>gh", "<cmd>CodeDiff history %<cr>", desc = "File history (current file)" },
+    { "<leader>gh", ":CodeDiff history<cr>", mode = "x", desc = "History of selected lines" },
     { "<leader>gH", "<cmd>CodeDiff history<cr>", desc = "File history (repo)" },
     { "<leader>gP", review_pull_request, desc = "Review pull request" },
     { "<leader>gx", "<cmd>tabclose<cr>", desc = "Close CodeDiff tab" },

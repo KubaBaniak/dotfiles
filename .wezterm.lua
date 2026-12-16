@@ -86,7 +86,8 @@ config.animation_fps = 30
 config.disable_default_key_bindings = true
 config.keys = {
   -- Clipboard
-  { key = 'V', mods = 'CTRL', action = act.PasteFrom 'Clipboard' },
+  { key = 'v', mods = 'CTRL', action = act.PasteFrom 'Clipboard' },
+  { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
   { key = 'C', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
   -- Tabs
   { key = 'T', mods = 'CTRL|SHIFT', action = act.SpawnTab 'CurrentPaneDomain' },

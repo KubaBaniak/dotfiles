@@ -88,9 +88,9 @@ return {
     },
 
     -- Completion inside :terminal.
-    terminal = {
+    term = {
       enabled = true,
-      keymap = { preset = "terminal" },
+      keymap = { preset = "inherit" },
       sources = { "buffer" },
     },
 
