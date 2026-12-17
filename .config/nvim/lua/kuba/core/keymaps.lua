@@ -7,6 +7,15 @@ map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Diagnostic location list" })
 
 -----------------------------------------------------------------------------
+-- Multicursors
+-----------------------------------------------------------------------------
+map("n", "<leader>mc", function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
+map("n", "<leader>m[", "[C", { desc = "Previous multicursor" })
+map("n", "<leader>m]", "]C", { desc = "Next multicursor" })
+
+-----------------------------------------------------------------------------
 -- Movement (keep the cursor centred)
 -----------------------------------------------------------------------------
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
