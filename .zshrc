@@ -107,7 +107,8 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 # NVIM setup
-export PATH="$HOME/.local/bin:$PATH:/opt/nvim-linux-x86_64/bin"
+export PATH="$HOME/.local/bin:$PATH"
+[[ -d /opt/nvim-linux-x86_64/bin ]] && export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 
 # NVM setup
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
@@ -121,11 +122,17 @@ export PATH=$PATH:/usr/local/go/bin
 # Dotfiles
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
-export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
-export PATH="$JAVA_HOME/bin:$PATH"
+if [[ -d /usr/lib/jvm/java-25-openjdk-amd64 ]]; then
+  export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
 
 # pnpm
-export PNPM_HOME="/home/kuba41/.local/share/pnpm"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
